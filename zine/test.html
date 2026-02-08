@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тест 2</title>
+</head>
+<body>
+    <script src="scripts/lib/page-flip.browser.js"></script>
+    <script>
+        console.log("=== ТЕСТ 2 ===");
+        
+        // Проверяем ВСЕ глобальные переменные
+        console.log("Все window.*:");
+        for (let key in window) {
+            console.log(key);
+        }
+        
+        // Ищем библиотеку
+        console.log("\nИщем библиотеку...");
+        const possible = ['St', 'PageFlip', 'FlipBook', 'BookFlip', 'StPageFlip'];
+        possible.forEach(name => {
+            try {
+                if (eval(`typeof ${name}`) !== 'undefined') {
+                    console.log(`НАШЛИ: ${name} =`, eval(name));
+                }
+            } catch(e) {}
+        });
+    </script>
+</body>
+</html>

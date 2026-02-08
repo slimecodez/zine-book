@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ЗИН</title>
+    <style>
+        body { margin: 0; background: black; }
+        #book { width: 100vw; height: 100vh; }
+        .page { background: black; display: flex; justify-content: center; align-items: center; }
+        .page img { max-width: 100%; max-height: 100%; }
+    </style>
+</head>
+<body>
+    <div id="book"></div>
+    
+    <!-- БИБЛИОТЕКА -->
+    <script src="scripts/lib/page-flip.browser.js"></script>
+    
+    <script>
+        // 1. Ждем когда всё загрузится
+        window.onload = function() {
+            
+            // 2. Контейнер для книги
+            const bookElement = document.getElementById('book');
+            
+            // 3. Твои картинки
+            const images = [
+                'images/cover.jpg',
+                'images/1.jpg', 
+                'images/2.jpg',
+                'images/1.jpg'
+            ];
+            
+            // 4. Создаем страницы
+            images.forEach(imgSrc => {
+                const page = document.createElement('div');
+                page.className = 'page';
+                page.innerHTML = `<img src="${imgSrc}">`;
+                bookElement.appendChild(page);
+            });
+            
+            // 5. СОЗДАЕМ КНИГУ
+            const book = new St.PageFlip(
+                bookElement,
+                {
+                    width: 800,
+                    height: 600,
+                    mobileScrollSupport: true
+                }
+            );
+            
+            // 6. ЗАГРУЖАЕМ СТРАНИЦЫ
+            book.loadFromHTML(document.querySelectorAll('.page'));
+            
+            console.log('✅ Готово! Листай!');
+        };
+    </script>
+</body>
+</html>
